@@ -1,4 +1,9 @@
 outputs/
+figs/
+heart_failure_clean.csv
+heart_failure_data_dictionary.csv
+metrics_table.csv
+vif_table.csv
 .Rhistory
 .RData
 .Rproj.user/
