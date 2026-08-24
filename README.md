@@ -25,7 +25,6 @@ The model ranks risk reasonably well, but its limited sensitivity means it shoul
 ## Repository contents
 
 - `src/analysis.R` — reproducible cleaning, modeling, evaluation, and diagnostics
-- `data/heart_failure_clinical_records.csv` — de-identified source data
 - `docs/final-report.docx` — complete written report
 - `docs/presentation.pptx` — project presentation
 
@@ -37,7 +36,7 @@ Open the repository as the working directory in RStudio, then run:
 source("src/analysis.R")
 ```
 
-Required R packages: `tidyverse`, `janitor`, `caret`, `pROC`, and `car`.
+Required R packages: `tidyverse`, `janitor`, `caret`, `pROC`, and `car`. The script downloads the public UCI dataset automatically.
 
 ## Data source
 
