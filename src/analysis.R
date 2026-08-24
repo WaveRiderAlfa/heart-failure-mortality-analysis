@@ -13,19 +13,34 @@ library(car)
 
 dir.create("outputs", showWarnings = FALSE)
 
-raw <- readr::read_csv(
-  "data/heart_failure_clinical_records.csv",
-  show_col_types = FALSE
+data_url <- paste0(
+  "https://archive.ics.uci.edu/static/public/519/",
+  "heart+failure+clinical+records.zip"
 )
+download_path <- tempfile(fileext = ".zip")
+extract_path <- tempfile(pattern = "heart_failure_data_")
+dir.create(extract_path)
+download.file(data_url, download_path, mode = "wb", quiet = TRUE)
+unzip(download_path, exdir = extract_path)
+
+data_path <- list.files(
+  extract_path,
+  pattern = "heart_failure_clinical_records_dataset\\.csv$",
+  recursive = TRUE,
+  full.names = TRUE
+)[1]
+
+if (is.na(data_path)) stop("The expected CSV was not found in the UCI download.")
+raw <- readr::read_csv(data_path, show_col_types = FALSE)
 
 df_clean <- raw |>
   clean_names() |>
   rename(
     cpk = creatinine_phosphokinase,
-    follow_up_days = time,
-    death_event = death_event
+    follow_up_days = time
   ) |>
   mutate(
+    patient_id = row_number(),
     across(
       c(anaemia, diabetes, high_blood_pressure, smoking),
       ~ factor(.x, levels = c(0, 1), labels = c("No", "Yes"))
